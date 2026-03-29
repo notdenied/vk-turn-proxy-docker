@@ -1,0 +1,14 @@
+services:
+  # VK-TURN-PROXY Client (Host Network Mode)
+  client:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vtp-client
+    restart: unless-stopped
+    # Use the host's network stack directly for optimal performance.
+    network_mode: host
+    entrypoint: ["/bin/sh"]
+    env_file:
+      - .env_client
+    command: ["-c", "/usr/local/bin/vtp-client -peer $${PEER_ADDR} -vk-link $${VK_LINK} -listen $${LISTEN_ADDR}"]

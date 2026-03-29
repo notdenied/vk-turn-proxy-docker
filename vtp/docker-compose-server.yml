@@ -1,0 +1,14 @@
+services:
+  # VK-TURN-PROXY Server (Host Network Mode)
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vtp-server
+    restart: unless-stopped
+    # Use the host's network stack directly for optimal performance.
+    network_mode: host
+    entrypoint: ["/bin/sh"]
+    env_file:
+      - .env_server
+    command: ["-c", "/usr/local/bin/vtp-server -listen $${LISTEN_ADDR} -connect $${CONNECT_ADDR}"]
