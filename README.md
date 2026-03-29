@@ -1,7 +1,5 @@
 ## vk-turn-proxy-docker
 
-Russian: [README_ru.md](README_ru.md).
-
 Just a dockerized version of [vk-turn-proxy](https://github.com/cacggghp/vk-turn-proxy) + [WG Easy](https://github.com/wg-easy/wg-easy) setup.
 
 ### vk-turn-proxy (server)
